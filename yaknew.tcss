@@ -1,0 +1,108 @@
+/*
+    Yaknew TUI Styling - v3.0
+    Final version with corrected alignment and reactive buttons.
+*/
+
+/* The base screen uses the dark charcoal background */
+Screen {
+    background: #212121;
+    color: #DDDDDD;
+    layout: vertical;
+    overflow: hidden;
+}
+
+/* Hide the default header and footer on the welcome screen */
+WelcomeScreen > Header, WelcomeScreen > Footer {
+    display: none;
+}
+
+/* --- Welcome Screen --- */
+#welcome-container {
+    align: center middle;
+    height: 100%;
+    width: 100%;
+}
+
+/* Style the YAKNEW logo */
+#welcome-logo {
+    width: auto;
+    color: #FFB86C;
+}
+
+/*
+    CORRECTED SUBTITLE ALIGNMENT:
+    We now center the text directly, which is more reliable
+    than trying to align its container.
+*/
+#welcome-subtitle {
+    width: 100%;
+    text-align: center;
+    margin-top: 1;
+}
+
+/* Style the button container */
+#welcome-buttons {
+    width: auto;
+    height: auto;
+    margin-top: 2;
+}
+
+/* Common styles for all welcome buttons */
+#welcome-buttons > Button {
+    min-width: 15;
+    height: 3;
+    margin: 0 1;
+    border: none;
+    color: white;
+    /* Add a smooth transition for the background change */
+    transition: background 150ms in_out_cubic;
+}
+
+/* --- BUTTON HOVER EFFECT --- */
+#welcome-buttons > Button:hover {
+    background: $primary-lighten-2; /* Brightens button on hover */
+    border: tall white;
+}
+
+/* Specific colors for each button */
+#btn_search {
+    background: #0d638c;
+}
+#btn_stats {
+    background: #44475A;
+}
+#btn_quit {
+    background: #c23653;
+}
+
+/* --- Styling for Search & Stats Screens --- */
+SearchScreen > Header, StatsScreen > Header,
+SearchScreen > Footer, StatsScreen > Footer {
+    display: block;
+    background: #44475A;
+}
+
+#search-container {
+    layout: grid;
+    grid-size: 2;
+    grid-columns: 1fr 2fr;
+    grid-gutter: 1;
+    padding: 1;
+}
+
+#search-input {
+    border: tall #0d638c;
+}
+
+#results-table {
+    border: round #44475A;
+}
+
+#details-pane {
+    border: round #FFB86C;
+}
+
+#stats-container {
+    padding: 1;
+    overflow-y: auto;
+}

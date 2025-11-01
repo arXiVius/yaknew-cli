@@ -1,0 +1,1 @@
+@python tui_app.py %*
